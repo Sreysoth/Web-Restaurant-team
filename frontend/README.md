@@ -1,18 +1,81 @@
-# React + Vite
+# Restaurant Management System — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite frontend for the Cambodian Restaurant Management System.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React** `^19.2`
+- **Vite** `^8.3`
+- **React Router** `^8.4`
+- **Ant Design** (`antd` `^6.6`, `@ant-design/icons`)
+- **Tailwind CSS** `^4.3`
 
-## React Compiler
+## Requirements
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Node.js & npm
+- Running backend API server (default: `http://127.0.0.1:8000`)
 
-## Expanding the ESLint configuration
+## Setup & Installation
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+cd frontend
+npm install
+```
 
-# React-Frontend-Design-for-Cambodian-Restaurant-Management-System
+Check `frontend/.env` and make sure it points to your Laravel backend API:
+
+```env
+VITE_API_URL=http://127.0.0.1:8000/api
+```
+
+## Available Scripts
+
+Start the development server (`http://127.0.0.1:5173`):
+
+```bash
+cd frontend
+npm run dev
+```
+
+Build for production:
+
+```bash
+cd frontend
+npm run build
+```
+
+Run ESLint:
+
+```bash
+cd frontend
+npm run lint
+```
+
+Preview the production build:
+
+```bash
+cd frontend
+npm run preview
+```
+
+## Pages & Routes
+
+| Route | Component | Description |
+| --- | --- | --- |
+| `/` | `src/pages/LoginPage.jsx` | Staff/admin login |
+| `/dashboard` | `src/pages/Dashboard.jsx` | Today's paid sales, order counts, available tables, recent orders |
+| `/menu` | `src/pages/MenuPage.jsx` | Menu items with images, category/search filters, add/edit/delete items, and order cart |
+| `/category` | `src/pages/CategoriesPage.jsx` | Create, edit, and delete food categories |
+| `/table` | `src/pages/TablePage.jsx` | Manage restaurant tables and seat capacities |
+| `/orders-group/order` | `src/pages/OrderPage.jsx` | View and delete orders |
+| `/orders-group/order/create` | `src/pages/CreateOrderPage.jsx` | Create an order for a table and staff member |
+| `/orders-group/order/:id` | `src/pages/OrderDetailPage.jsx` | View order items and update order status and `Paid`/`Unpaid` status |
+| `/payment` | `src/pages/PaymentPage.jsx` | View, record, edit, and delete payments (`Cash`, `ABA`, `ACLEDA`, `KHQR`) |
+| `/report` | `src/pages/ReportPage.jsx` | Daily completed payments and order summary |
+
+## Project Structure
+
+- `src/api/` — Fetch client and API modules (`client.js`, `categoryApi.js`, `menuApi.js`, `orderApi.js`, `paymentApi.js`, `tableApi.js`, `userApi.js`)
+- `src/components/` — Shared UI components (`Navigation.jsx`, `TableCard.jsx`, `Modal.jsx`, `StatusBadge.jsx`, `ImageUpload.jsx`, `Loading.jsx`)
+- `src/layouts/MainLayout.jsx` — Sidebar layout wrapper
+- `src/pages/` — Application pages
