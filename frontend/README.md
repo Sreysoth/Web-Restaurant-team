@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 # Restaurant Management System — Frontend
+=======
+ # Restaurant Management System — Frontend
+>>>>>>> 3fbded2 (Initial commit)
 
 React + Vite frontend for the Cambodian Restaurant Management System.
 
