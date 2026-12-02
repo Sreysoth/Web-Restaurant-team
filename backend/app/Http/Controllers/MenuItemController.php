@@ -17,8 +17,8 @@ class MenuItemController extends Controller
         $search = $request->input('search');
 
         //==== dynamic ====
-        $sortBy = $request->input('sortBy');
-        $sortDir = $request->input('sortDir');
+        $sortBy = $request->input('sortBy') ?: 'id';
+        $sortDir = $request->input('sortDir') ?: 'desc';
 
 
         // ==== static =====
