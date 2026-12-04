@@ -3,7 +3,7 @@ import { Button, Card, Empty, Form, Input, InputNumber, message, Modal, Popconfi
 import { DeleteOutlined, EditOutlined, MinusOutlined, PlusOutlined, ShoppingCartOutlined } from "@ant-design/icons";
 import { getMenuItems, createMenuItems, updateMenuItems, deleteMenuItems } from "../api/menuApi.js";
 import { getCategories } from "../api/categoryApi.js";
-import { getList } from "../api/client.js";
+import { BACKEND_ORIGIN, getList } from "../api/client.js";
 import { getTables } from "../api/tableApi.js";
 import { getUsers } from "../api/userApi.js";
 import { createOrder, createOrderItem } from "../api/orderApi.js";
@@ -141,8 +141,7 @@ export default function MenuPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {filteredItems.map((item) => {
               const category = categories.find((entry) => Number(entry.id) === Number(item.category_id));
-              const baseUrl = import.meta.env.VITE_API_URL?.replace(/\/api\/?$/, "") || "http://127.0.0.1:8000";
-              const imageUrl = item.image ? (item.image.startsWith("http") ? item.image : `${baseUrl}/storage/${item.image.replace(/^\//, "")}`) : null;
+              const imageUrl = item.image ? (item.image.startsWith("http") ? item.image : `${BACKEND_ORIGIN}/storage/${item.image.replace(/^\//, "")}`) : null;
               return <Card key={item.id} hoverable className="h-full" cover={imageUrl ? <img src={imageUrl} alt={item.name} className="h-36 object-cover" /> : <div className="h-36 bg-orange-50 flex items-center justify-center text-4xl">🍽️</div>}>
                 <div className="flex flex-col h-full">
                   <div className="flex items-start justify-between gap-2"><Text strong className="text-base">{item.name}</Text><Tag color={item.status === "available" ? "green" : "default"}>{item.status}</Tag></div>

@@ -1,4 +1,6 @@
-const API_BASE_URL = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api").replace(/\/$/, "");
+const configuredApiUrl = import.meta.env.VITE_API_URL?.trim();
+export const API_BASE_URL = (configuredApiUrl || "/api").replace(/\/$/, "");
+export const BACKEND_ORIGIN = API_BASE_URL.replace(/\/api\/?$/, "");
 
 export async function apiRequest(path, options = {}) {
   const headers = new Headers(options.headers || {});

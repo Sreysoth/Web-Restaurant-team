@@ -1,5 +1,6 @@
 import { useLocation, useNavigate } from "react-router";
 import { Menu } from "antd";
+import { apiRequest } from "../api/client.js";
 import {
   HomeOutlined,
   PlusCircleOutlined,
@@ -53,9 +54,7 @@ function Navigation({ isCollapsed }) {
   const handleMenuClick = ({ key }) => {
     if (key === "logout") {
       const token = localStorage.getItem("auth_token");
-      if (token) fetch(`${(import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api").replace(/\/$/, "")}/logout`, {
-        method: "POST", headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
-      }).catch(() => {});
+      if (token) apiRequest("/logout", { method: "POST" }).catch(() => {});
       localStorage.removeItem("auth_token");
       localStorage.removeItem("auth_user");
       navigate("/");

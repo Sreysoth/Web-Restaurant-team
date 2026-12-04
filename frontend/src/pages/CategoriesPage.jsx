@@ -100,8 +100,7 @@ export default function Categories() {
               <div className="flex items-center justify-between">
                 <p className="font-semibold text-[#2C3E50]">{cat.name}</p>
                 <span className="text-xs bg-[#F8F9FA] text-gray-500 px-2 py-1 rounded-full">
-                  {/* FIX #4: Default to 0 if itemCount is missing */}
-                  {cat.itemCount || 0} items
+                  {cat.menu_items_count ?? cat.itemCount ?? 0} items
                 </span>
               </div>
               <div className="flex gap-3 mt-4">
