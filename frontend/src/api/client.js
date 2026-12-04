@@ -13,7 +13,9 @@ export async function apiRequest(path, options = {}) {
 
   if (!response.ok) {
     const validation = body?.errors ? Object.values(body.errors).flat().join(" ") : "";
-    throw new Error(validation || body?.message || body?.error || `Request failed (${response.status})`);
+    const apiMessage = typeof body?.message === "string" ? body.message : "";
+    const apiError = typeof body?.error === "string" ? body.error : body?.error?.message;
+    throw new Error(validation || apiMessage || apiError || `Request failed (${response.status})`);
   }
   return body;
 }

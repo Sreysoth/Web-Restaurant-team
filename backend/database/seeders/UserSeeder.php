@@ -20,82 +20,98 @@ class UserSeeder extends Seeder
                 'name'=> 'jin',
                 'role'=>'staff',
                 'email'=> 'example11@gmail.com',
-                'password'=>'123456789' 
+                'password'=>'123456789'
             ],
             [
                'id' => '7',
                 'name'=> 'ming',
                 'role'=>'staff',
                 'email'=> 'example@gmail.com',
-                'password'=>'123456789' 
+                'password'=>'123456789'
             ],
             [
                'id' => '8',
                 'name'=> 'seav',
                 'role'=>'staff',
                 'email'=> 'example1@gmail.com',
-                'password'=>'123456789' 
+                'password'=>'123456789'
             ],
             [
                'id' => '9',
                 'name'=> 'ing',
                 'role'=>'staff',
                 'email'=> 'example2@gmail.com',
-                'password'=>'123456789' 
+                'password'=>'123456789'
             ],
             [
                'id' => '10',
                 'name'=> 'ming',
                 'role'=>'staff',
                 'email'=> 'example3@gmail.com',
-                'password'=>'123456789' 
+                'password'=>'123456789'
             ],
             [
                'id' => '11',
                 'name'=> 'jing',
                 'role'=>'staff',
                 'email'=> 'example4@gmail.com',
-                'password'=>'123456789' 
+                'password'=>'123456789'
             ],
             [
                'id' => '12',
                 'name'=> 'ling',
                 'role'=>'staff',
                 'email'=> 'example5@gmail.com',
-                'password'=>'123456789' 
+                'password'=>'123456789'
             ],
             [
                'id' => '13',
                 'name'=> 'lily',
                 'role'=>'staff',
                 'email'=> 'example9@gmail.com',
-                'password'=>'123456789' 
+                'password'=>'123456789'
             ],
             [
                'id' => '14',
                 'name'=> 'na',
                 'role'=>'staff',
                 'email'=> 'example6@gmail.com',
-                'password'=>'123456789' 
+                'password'=>'123456789'
             ],
             [
                'id' => '15',
                 'name'=> 'sa',
                 'role'=>'staff',
                 'email'=> 'example7@gmail.com',
-                'password'=>'123456789' 
+                'password'=>'123456789'
             ],
             [
                'id' => '16',
                 'name'=> 'reak',
                 'role'=>'staff',
                 'email'=> 'example8@gmail.com',
-                'password'=>'123456789' 
+                'password'=>'123456789'
             ],
         ];
 
-        foreach($users as $user){
-            User::create($user);
+        $users[] = [
+            'name' => 'Sreysoth',
+            'role' => 'admin',
+            'email' => 'sreysoth@gmail.com',
+            'password' => '123456',
+        ];
+
+        foreach ($users as $user) {
+            $key = isset($user['id']) ? ['id' => $user['id']] : ['email' => $user['email']];
+            User::updateOrCreate(
+                $key,
+                [
+                    'name' => $user['name'],
+                    'email' => $user['email'],
+                    'role' => $user['role'],
+                    'password' => $user['password'],
+                ]
+            );
         }
     }
 }

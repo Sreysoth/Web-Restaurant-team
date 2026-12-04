@@ -14,9 +14,8 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        $category = Category::all();
-        return $category;    
-        
+        $category = Category::withCount('menuItems')->get();
+        return $category;
     }
 
     /**
