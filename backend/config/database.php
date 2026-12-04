@@ -3,6 +3,40 @@
 use Illuminate\Support\Str;
 use Pdo\Mysql;
 
+$pgsqlUrl = env('DB_URL')
+    ?: env('DB_POSTGRES_URL')
+    ?: env('DB_DATABASE_URL')
+    ?: env('DATABASE_URL')
+    ?: env('POSTGRES_URL')
+    ?: env('STORAGE_URL')
+    ?: env('STORAGE_POSTGRES_URL')
+    ?: env('STORAGE_DATABASE_URL');
+
+if (is_string($pgsqlUrl) && $pgsqlUrl !== '') {
+    $parts = parse_url($pgsqlUrl);
+    $neonHost = $parts['host'] ?? '';
+    if (str_ends_with($neonHost, '.neon.tech') && isset($parts['pass'])) {
+        $decodedPass = rawurldecode($parts['pass']);
+        if (! str_starts_with($decodedPass, 'endpoint=')) {
+            $endpointId = preg_replace('/-pooler$/', '', explode('.', $neonHost)[0]);
+            $encodedPass = rawurlencode("endpoint={$endpointId};{$decodedPass}");
+            $user = $parts['user'] ?? '';
+            $port = isset($parts['port']) ? ":{$parts['port']}" : '';
+            $path = $parts['path'] ?? '';
+            $query = isset($parts['query']) ? "?{$parts['query']}" : '';
+            $scheme = $parts['scheme'] ?? 'postgresql';
+            $pgsqlUrl = "{$scheme}://{$user}:{$encodedPass}@{$neonHost}{$port}{$path}{$query}";
+        }
+    }
+}
+
+$pgsqlHost = env('DB_HOST') ?: env('PGHOST') ?: env('STORAGE_HOST', '127.0.0.1');
+$pgsqlPassword = env('DB_PASSWORD') ?: env('PGPASSWORD') ?: env('STORAGE_PASSWORD', '');
+if (str_ends_with((string) $pgsqlHost, '.neon.tech') && $pgsqlPassword !== '' && ! str_starts_with((string) $pgsqlPassword, 'endpoint=')) {
+    $endpointId = preg_replace('/-pooler$/', '', explode('.', $pgsqlHost)[0]);
+    $pgsqlPassword = "endpoint={$endpointId};{$pgsqlPassword}";
+}
+
 return [
 
     /*
@@ -86,24 +120,17 @@ return [
 
         'pgsql' => [
             'driver' => 'pgsql',
-            'url' => env('DB_URL')
-                ?: env('DB_POSTGRES_URL')
-                ?: env('DB_DATABASE_URL')
-                ?: env('DATABASE_URL')
-                ?: env('POSTGRES_URL')
-                ?: env('STORAGE_URL')
-                ?: env('STORAGE_POSTGRES_URL')
-                ?: env('STORAGE_DATABASE_URL'),
-            'host' => env('DB_HOST') ?: env('PGHOST') ?: env('STORAGE_HOST', '127.0.0.1'),
+            'url' => $pgsqlUrl,
+            'host' => $pgsqlHost,
             'port' => env('DB_PORT') ?: env('PGPORT', '5432'),
             'database' => env('DB_DATABASE') ?: env('PGDATABASE') ?: env('STORAGE_DATABASE', 'laravel'),
             'username' => env('DB_USERNAME') ?: env('DB_USER') ?: env('PGUSER') ?: env('STORAGE_USER', 'root'),
-            'password' => env('DB_PASSWORD') ?: env('PGPASSWORD') ?: env('STORAGE_PASSWORD', ''),
+            'password' => $pgsqlPassword,
             'charset' => env('DB_CHARSET', 'utf8'),
             'prefix' => '',
             'prefix_indexes' => true,
             'search_path' => 'public',
-            'sslmode' => env('DB_SSLMODE', 'prefer'),
+            'sslmode' => env('DB_SSLMODE', 'require'),
         ],
 
         'sqlsrv' => [
