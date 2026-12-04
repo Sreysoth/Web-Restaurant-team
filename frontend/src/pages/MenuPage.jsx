@@ -88,6 +88,7 @@ export default function MenuPage() {
   const saveMenuItem = async () => {
     try {
       const values = await form.validateFields();
+      values.image = values.image?.trim() || null;
       if (editingItem) await updateMenuItems(editingItem.id, values);
       else await createMenuItems(values);
       message.success(editingItem ? "Menu item updated" : "Menu item created");
@@ -182,6 +183,21 @@ export default function MenuPage() {
         <Form.Item name="category_id" label="Category" rules={[{ required: true, message: "Select a category" }]}><Select options={categories.map((category) => ({ value: category.id, label: category.name }))} /></Form.Item>
         <Form.Item name="price" label="Price (USD)" rules={[{ required: true, message: "Enter a price" }]}><InputNumber min={0} step={0.01} style={{ width: "100%" }} /></Form.Item>
         <Form.Item name="status" label="Status" rules={[{ required: true }]}><Select options={[{ value: "available", label: "Available" }, { value: "unavailable", label: "Unavailable" }]} /></Form.Item>
+        <Form.Item
+          name="image"
+          label="Image Link"
+          extra="Paste an image URL or a storage path."
+          rules={[{
+            validator: (_, value) => {
+              if (!value?.trim()) return Promise.resolve();
+              const imageLink = value.trim();
+              if (/^https?:\/\/|^\//.test(imageLink)) return Promise.resolve();
+              return Promise.reject(new Error("Enter a full http(s) URL or a storage path"));
+            },
+          }]}
+        >
+          <Input placeholder="https://example.com/image.jpg" allowClear />
+        </Form.Item>
         <Form.Item name="description" label="Description"><Input.TextArea rows={3} /></Form.Item>
       </Form>
     </Modal>

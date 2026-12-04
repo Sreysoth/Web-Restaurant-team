@@ -64,7 +64,7 @@ class MenuItemController extends Controller
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:500',
             'price' => 'required|numeric',
-            'image' => 'nullable',
+            'image' => 'nullable|string|max:2048',
             'status' => 'required|in:available,unavailable',
         ]);
 
@@ -105,7 +105,7 @@ class MenuItemController extends Controller
                 'name' => 'required|string|max:255',
                 'description' => 'nullable|string|max:500',
                 'price' => 'required|numeric',
-                'image' => 'nullable',
+                'image' => 'nullable|string|max:2048',
                 'status' => 'required|in:available,unavailable',
             ]);
 
